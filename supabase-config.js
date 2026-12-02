@@ -1,6 +1,5 @@
-// Public configuration for Supabase Auth. Replace these values with the project's
-// Project URL and anon/publishable key. Never put a service_role key here.
+// Public configuration for Supabase Auth. Never put a service_role key here.
 window.LOCAUTO_SUPABASE = {
-  url: '',
-  anonKey: ''
+  url: 'https://pgbmxnobhzdodetlctim.supabase.co',
+  anonKey: 'sb_publishable_Pg67N-qYSBaMKgmC8bqq4Q_3cXhRXd-'
 };
