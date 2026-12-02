@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Découvrez des voitures proposées par des particuliers près de chez vous en Île-de-France. LocAuto est une maquette de mise en relation, sans réservation ni paiement en ligne.">
+  <title>LocAuto — La bonne voiture, près de chez vous</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#accueil" aria-label="LocAuto, accueil"><span class="brand-mark" aria-hidden="true">L</span><span>Loc<span class="brand-accent">Auto</span></span></a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="#voitures">Trouver une voiture</a>
+      <a href="#comment-ca-marche">Comment ça marche</a>
+    </nav>
+    <button class="button button-dark button-small" type="button" data-open-listing>＋ <span>Proposer ma voiture</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> LE PARTAGE, TOUT PRÈS DE VOUS</p>
+        <h1>La bonne voiture.<br><span>Juste à côté.</span></h1>
+        <p class="hero-text">Découvrez les voitures proposées par des particuliers près de chez vous, en Île-de-France.</p>
+        <form class="search-panel" id="search-form" role="search">
+          <label class="search-field"><span class="field-icon" aria-hidden="true">⌖</span><span class="field-content"><span class="field-label">OÙ ?</span><input id="search-city" type="search" placeholder="Paris, Montreuil…" autocomplete="address-level2"></span></label>
+          <span class="search-divider" aria-hidden="true"></span>
+          <label class="search-field"><span class="field-icon calendar-icon" aria-hidden="true">▦</span><span class="field-content"><span class="field-label">QUAND ?</span><input id="search-date" type="date" aria-label="Date souhaitée"></span></label>
+          <button class="button button-green search-button" type="submit"><span aria-hidden="true">⌕</span> Rechercher</button>
+        </form>
+        <div class="hero-proof"><span class="avatar-stack" aria-hidden="true"><i>J</i><i>M</i><i>A</i></span><span>Une communauté qui partage autrement</span><span class="proof-star" aria-hidden="true">✳</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration d'une voiture en voyage">
+        <div class="hero-image"></div>
+        <div class="floating-note"><span class="note-icon">↗</span><span><strong>Le quartier devient</strong><br>votre agence de proximité</span></div>
+        <span class="hero-sparkle sparkle-one">✳</span><span class="hero-sparkle sparkle-two">✳</span>
+      </div>
+    </section>
+
+    <section class="listing-section" id="voitures">
+      <div class="section-heading">
+        <div><p class="eyebrow">À DÉCOUVRIR AUTOUR DE VOUS</p><h2>Les voitures du moment<span class="heading-period">.</span></h2></div>
+        <label class="sort-control">Trier par <select id="sort-select" aria-label="Trier les voitures"><option value="recommended">Recommandées</option><option value="price-asc">Prix croissant</option><option value="price-desc">Prix décroissant</option></select></label>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filtrer par type de voiture">
+        <button class="filter-chip is-active" type="button" data-filter="all">Toutes <span>✳</span></button>
+        <button class="filter-chip" type="button" data-filter="citadine">Citadines</button>
+        <button class="filter-chip" type="button" data-filter="suv">SUV & familiales</button>
+        <button class="filter-chip" type="button" data-filter="electrique">Électriques</button>
+        <span class="results-count" id="results-count" aria-live="polite"></span>
+      </div>
+      <div class="car-grid" id="car-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden><span>⌕</span><h3>Aucune voiture trouvée</h3><p>Essayez une autre ville ou un autre filtre.</p><button class="button button-outline" type="button" id="reset-filters">Réinitialiser la recherche</button></div>
+      <div class="demo-notice"><span aria-hidden="true">ⓘ</span><p><strong>À savoir :</strong> les annonces affichées sont des exemples de démonstration. Aucune réservation ni aucun paiement n'est effectué sur cette version.</p></div>
+    </section>
+
+    <section class="how-section" id="comment-ca-marche">
+      <div class="how-intro"><p class="eyebrow">SIMPLE COMME UN BONJOUR</p><h2>Le partage,<br><span>sans détour.</span></h2><p>LocAuto a pour ambition de rapprocher les voitures disponibles et les personnes qui en ont besoin.</p></div>
+      <div class="steps">
+        <article class="step-card"><span class="step-number">01</span><div class="step-icon">⌕</div><h3>Trouvez près de vous</h3><p>Explorez les véhicules proposés dans votre quartier ou ailleurs en Île-de-France.</p></article>
+        <article class="step-card"><span class="step-number">02</span><div class="step-icon">↗</div><h3>Échangez directement</h3><p>Découvrez l'annonce et prenez contact avec son propriétaire pour en discuter.</p></article>
+        <article class="step-card"><span class="step-number">03</span><div class="step-icon">✳</div><h3>Partagez autrement</h3><p>Une voiture mieux utilisée, c'est une nouvelle façon de se déplacer en ville.</p></article>
+      </div>
+    </section>
+
+    <section class="host-banner"><div class="host-decoration" aria-hidden="true">✳</div><div><p class="eyebrow">ELLE DORT AU PARKING ?</p><h2>Votre voiture a aussi<br>des envies d'ailleurs.</h2><p>Proposez-la à la communauté LocAuto.</p></div><button class="button button-dark" type="button" data-open-listing>Proposer ma voiture <span aria-hidden="true">↗</span></button></section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#accueil"><span class="brand-mark" aria-hidden="true">L</span><span>Loc<span class="brand-accent">Auto</span></span></a><p>Le partage automobile, tout près de chez vous.</p><div class="footer-links"><a href="#comment-ca-marche">Comment ça marche</a><a href="#infos-legales">Informations légales</a></div><span class="copyright">© <span id="current-year"></span> LocAuto · Maquette de démonstration</span><p class="footer-disclaimer" id="infos-legales">LocAuto est une maquette de mise en relation. Les annonces, tarifs et avis sont fictifs. Avant toute location réelle, vérifiez les conditions d'assurance, les responsabilités et la réglementation applicable. Aucun paiement ou réservation n'est proposé.</p></footer>
+
+  <dialog class="site-dialog" id="listing-dialog" aria-labelledby="listing-title">
+    <form class="dialog-card" id="listing-form">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">×</button>
+      <p class="eyebrow">REJOIGNEZ LOCauto</p><h2 id="listing-title">Proposez votre voiture</h2><p class="dialog-intro">Cette maquette enregistre votre annonce dans ce navigateur uniquement. Elle ne sera pas publiée en ligne.</p>
+      <label class="form-label">Nom du véhicule<input name="title" required maxlength="60" placeholder="Ex. Renault Clio"></label>
+      <div class="form-row"><label class="form-label">Ville<input name="city" required maxlength="40" placeholder="Paris"></label><label class="form-label">Prix indicatif / jour (€)<input name="price" type="number" required min="1" max="9999" placeholder="45"></label></div>
+      <div class="form-row"><label class="form-label">Catégorie<select name="category"><option value="citadine">Citadine</option><option value="suv">SUV & familiale</option><option value="electrique">Électrique</option></select></label><label class="form-label">Places<input name="seats" type="number" min="2" max="9" value="5" required></label></div>
+      <label class="form-label">Lien vers une photo (facultatif)<input name="image" type="url" placeholder="https://…"></label>
+      <p class="form-warning">Ne renseignez aucune donnée personnelle : l'annonce reste enregistrée uniquement sur votre appareil.</p>
+      <button class="button button-green button-full" type="submit">Enregistrer la démo</button>
+      <p class="form-feedback" id="form-feedback" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog class="site-dialog" id="contact-dialog" aria-labelledby="contact-title">
+    <div class="dialog-card contact-card"><button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">×</button><div class="contact-icon">↗</div><p class="eyebrow">LOCauto EN CONSTRUCTION</p><h2 id="contact-title">Bientôt, la mise en relation.</h2><p class="dialog-intro">Cette version est une maquette : elle ne contacte pas les propriétaires et ne permet pas de réserver. Nous préparons les fonctionnalités de contact et les garanties nécessaires avant un lancement réel.</p><button class="button button-green button-full" type="button" data-close-dialog>J'ai compris</button></div>
+  </dialog>
+</body>
+</html>
